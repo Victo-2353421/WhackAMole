@@ -34,9 +34,9 @@ public class Mole : MonoBehaviour
     }
 
     // collision
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.TryGetComponent(out Marteau marteau)) {
+        if (other.gameObject.TryGetComponent(out Marteau marteau)) {
             Debug.Log("Taupe frappée !");
             marteau.JouerSon(sonFrappe);
             jeu.OnFrapperTaupe(this);
